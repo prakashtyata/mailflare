@@ -6,8 +6,6 @@ import {
   Activity,
   Mail,
   Settings,
-  Palette,
-  BadgeDollarSign,
   Users,
   Route,
   Webhook,
@@ -70,14 +68,7 @@ const sections: { id?: string; labelKey?: TranslationKey; links: AdminNavLink[] 
       { href: "/backups", labelKey: "admin.nav.backups", icon: DatabaseBackup, permission: "primary" },
     ],
   },
-  {
-    id: "Product",
-    labelKey: "admin.nav.product",
-    links: [
-      { href: "/branding", labelKey: "admin.nav.branding", icon: Palette, permission: "primary" },
-      { href: "/licenses", labelKey: "admin.nav.licenses", icon: BadgeDollarSign, permission: "primary" },
-    ],
-  },
+  // SoftART Email fork: no Product section (Branding/Licenses upsells) in Admin.
 ];
 
 function AdminSection({ id, label, links, showDivider, minimal, searching }: { id?: string; label?: string; links: NavLink[]; showDivider: boolean; minimal: boolean; searching: boolean }) {
