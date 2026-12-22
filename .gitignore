@@ -1,0 +1,98 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/deploy/cloudflare-email-relay/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+test-results/
+playwright-report/
+/coverage
+
+# next.js
+/.next/
+/.next-node/
+/out/
+
+# production
+/build
+/dist
+/data
+.env.docker
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+!.env.example
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# vinext
+/.vinext
+/src/lib/migrations/bundle.json
+/src/lib/agent/docs-bundle.json
+
+# wrangler files
+.wrangler
+.dev.vars*
+
+
+!.dev.vars.example
+yarn.lock
+wrangler.prod.jsonc
+mailflare-landing
+
+.agents
+skills-lock.json
+/dist/
+/tests/.tmp-*
+
+# Written for the length of `npm run build:vercel` by scripts/build-vercel.mjs
+/src/pages/
+
+# Written by scripts/resolve-plugins.mjs before every build
+/src/plugins/generated.ts
+src/plugins/generated-db.ts
+src/plugins/generated-mail.ts
+src/plugins/generated-platform.ts
+src/plugins/generated-video.ts
+/src/plugins/generated-ui.tsx
+/src/plugins/catalog.json
+/src/plugins/generated-app-routes.ts
+/src/plugins/generated-app-pages.tsx
+/src/plugins/generated-apps.ts
+/src/plugins/generated-migrations.json
+/public/app-icons/
+# Plugins, downloaded from their own repositories by scripts/fetch-plugins.mjs
+/packages/
+
+# The installation's own config: committed once as a starting point, then ignored so an update never replaces edits to it
+/mailflare.config.json
+
+# Local working notes
+/archived/
+
+# npm only: a second lock file goes stale and Cloudflare would pick it
+/pnpm-lock.yaml
+/pnpm-workspace.yaml

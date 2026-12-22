@@ -1,0 +1,44 @@
+{
+	"compilerOptions": {
+		"target": "esnext",
+		"lib": ["dom", "dom.iterable", "esnext"],
+		"allowJs": true,
+		"skipLibCheck": true,
+		"strict": true,
+		"noEmit": true,
+		"esModuleInterop": true,
+		"module": "esnext",
+		"moduleResolution": "bundler",
+		"resolveJsonModule": true,
+		"isolatedModules": true,
+		"jsx": "react-jsx",
+		"noImplicitAny": false,
+		"incremental": true,
+		"plugins": [
+			{
+				"name": "next"
+			}
+		],
+		"paths": {
+			"@mailflare/plugin-*/ui": ["./packages/plugin-*/src/ui"],
+			"@mailflare/plugin-*/driver": ["./packages/plugin-*/src/driver"],
+			"@mailflare/plugin-*/mail": ["./packages/plugin-*/src/mail"],
+			"@mailflare/plugin-*/platform": ["./packages/plugin-*/src/platform"],
+			"@mailflare/plugin-sdk": ["./src/plugins/sdk/index"],
+			"@mailflare/plugin-sdk/host/*": ["./src/plugins/sdk/host/*"],
+			"@mailflare/plugin-sdk/*": ["./src/plugins/sdk/*"],
+			"@mailflare/plugin-app-*/routes": ["./packages/plugin-app-*/src/routes"],
+			"@mailflare/plugin-app-*/pages": ["./packages/plugin-app-*/src/pages"],
+			"@mailflare/plugin-*": ["./packages/plugin-*/src/index"],
+			"@/*": ["./src/*"]
+		},
+		"types": [
+			"./cloudflare-env.d.ts",
+			"./env.d.ts",
+			"node",
+			"@cloudflare/workers-types"
+		]
+	},
+	"include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", "src/app/.well-known/**/*.ts", ".next/types/**/*.ts", ".next/dev/types/**/*.ts", ".next-node/types/**/*.ts", ".next-node/dev/types/**/*.ts"],
+	"exclude": ["node_modules"]
+}
