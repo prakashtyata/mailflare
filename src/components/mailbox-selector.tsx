@@ -426,14 +426,17 @@ export function MailboxSelector({ initialUser, hideApps }: MailboxSelectorProps 
 									</Tooltip>
 								</div>
 							))}
+							{/* SoftART Email fork: only the primary admin account sees this, and it opens account creation. */}
+							{user?.email?.toLowerCase() === "admin@bcm.edu.np" && (
 							<Link
-								href="/login?add=1"
+								href="/accounts?new=1"
 								onClick={() => setOpen(false)}
 								className="flex items-center gap-3 px-4 py-3 text-sm font-medium text-neutral-800 transition-colors hover:bg-blue-50 active:bg-blue-50"
 							>
 								<UserPlus size={18} className="text-neutral-600" />
 								{t("account.addAnother")}
 							</Link>
+							)}
 						</div>
 					</div>
 

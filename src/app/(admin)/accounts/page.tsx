@@ -64,6 +64,11 @@ export default function AccountsPage() {
 	const [rows, setRows] = useState<BulkAccountDraft[]>(() => [emptyAccountDraft()]);
 	const [restoringId, setRestoringId] = useState<string | null>(null);
 
+	// SoftART Email fork: /accounts?new=1 (account menu, primary admin only) opens creation directly.
+	useEffect(() => {
+		if (new URLSearchParams(window.location.search).get("new") === "1") setCreateOpen(true);
+	}, []);
+
 	async function loadAccounts() {
 		const data = await fetchAccounts();
 		setAccounts(data.accounts ?? []);
