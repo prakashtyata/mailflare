@@ -45,10 +45,10 @@ test("the shared-files notice is a download card, not a Mailflare-branded list",
 test("the card uses the Mailflare design tokens as inline hex, not per-type colours or a near-black button", () => {
 	const { html } = sharedFileNotice(files, 30);
 	// Primary button fill (primary), neutral borders (line), accent badge (accent-tint, accent-selected, accent-strong).
-	assert.match(html, /background:#2563eb;color:#ffffff/);
+	assert.match(html, /background:#6d28d9;color:#ffffff/);
 	assert.match(html, /border:1px solid #e5e5e5/);
-	assert.match(html, /bgcolor="#eff6ff"/);
-	assert.match(html, /color:#1d4ed8/);
+	assert.match(html, /bgcolor="#eef2ff"/);
+	assert.match(html, /color:#4338ca/);
 	assert.match(html, /border-radius:12px/);
 	assert.match(html, /border-radius:16px/);
 	assert.match(html, /system-ui,/);
@@ -62,8 +62,8 @@ test("every file type gets the same neutral badge colour", () => {
 		{ filename: "b.zip", size: 1_000_000, url: "https://x.test/2" },
 		{ filename: "c.xlsx", size: 1_000_000, url: "https://x.test/3" },
 	], 30);
-	assert.equal((html.match(/bgcolor="#eff6ff"/g) ?? []).length, 3);
-	assert.equal((html.match(/color:#1d4ed8/g) ?? []).length, 3);
+	assert.equal((html.match(/bgcolor="#eef2ff"/g) ?? []).length, 3);
+	assert.equal((html.match(/color:#4338ca/g) ?? []).length, 3);
 });
 
 test("the shared-files notice follows the sender's language", () => {
@@ -94,7 +94,7 @@ test("the sentence and expiry line appear only when enabled, with the administra
 	assert.match(on.htmlBlock, /Shared with you &lt;b&gt;\(expires in 14 days\)&lt;\/b&gt;/);
 	assert.match(on.html, /Expires in 14 days/);
 	assert.match(on.textBlock("Hi"), /^Hi\n\nShared with you/);
-	assert.match(sharedFileNotice(files, 30, undefined, { enabled: true }).intro, /^Files shared through Mailflare/);
+	assert.match(sharedFileNotice(files, 30, undefined, { enabled: true }).intro, /^Files shared through SoftART Email/);
 });
 
 test("the links style keeps a plain list and clamps the lifetime", () => {

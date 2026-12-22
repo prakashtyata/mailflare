@@ -10,13 +10,13 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-	--color-neutral-500: #6b6b6b;
-	--background: #f6f8fc;
-	--foreground: #202124;
+	--color-neutral-500: #6b7280;
+	--background: #fafafa;
+	--foreground: #1f2937;
 	--card: #ffffff;
-	--muted: #eef3fb;
-	--border: #dadce0;
-	--primary: #0b57d0;
+	--muted: #f3f4f6;
+	--border: #e5e7eb;
+	--primary: #6d28d9;
 	--primary-foreground: #ffffff;
 }
 
@@ -248,7 +248,7 @@ button {
 	--card: #292a2d;
 	--muted: #303134;
 	--border: #3c4043;
-	--primary: #8ab4f8;
+	--primary: #a78bfa;
 	--primary-foreground: #202124;
 	--color-white: #292a2d;
 	--color-black: #000;

@@ -8,11 +8,11 @@ import { themeBootstrapScript } from "@/components/theme-utils";
 import { getHomeBranding } from "./home-server-utils";
 import "./globals.css";
 
-// Colours are the --background tokens in globals.css (light #f6f8fc, dark #202124).
+// Colours are the --background tokens in globals.css (light #fafafa, dark #202124).
 // viewportFit "cover" lets the shell reach the notch and home indicator; the env(safe-area-inset-*) padding keeps content clear of them.
 export const viewport: Viewport = {
 	themeColor: [
-		{ media: "(prefers-color-scheme: light)", color: "#f6f8fc" },
+		{ media: "(prefers-color-scheme: light)", color: "#fafafa" },
 		{ media: "(prefers-color-scheme: dark)", color: "#202124" },
 	],
 	viewportFit: "cover",
@@ -22,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
 	const { appName } = await getHomeBranding();
 	return {
 		title: appName,
-		description: "Multi-tenant email on Cloudflare",
+		description: "SoftART Email — business email on your domain",
 		icons: { icon: "/api/branding/icon", apple: "/apple-touch-icon.png" },
 		appleWebApp: {
 			capable: true,

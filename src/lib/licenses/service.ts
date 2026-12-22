@@ -57,10 +57,11 @@ export async function getLicenseEntitlements(env: CloudflareEnv): Promise<Licens
 	try {
 		const status = await getLicenseStatus(env);
 		// Pro and Team add accounts up to their seat limit; Business is unlimited. Team and Business also unlock shared mailboxes.
+		// SoftART Email fork: self-hosted installs may always manage accounts (community seat limit is already null/unlimited).
 		return {
 			plan: status.plan,
 			canCustomizeBranding: status.active,
-			canManageAccounts: status.active,
+			canManageAccounts: true,
 			canShareMailboxes: status.active && (status.plan === "team" || status.plan === "business"),
 			accountSeatLimit: status.seatLimit,
 			canForwardEmail: status.active,

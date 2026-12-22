@@ -27,12 +27,17 @@ import { createBatchBudget } from "./src/lib/deliverability/ingest";
 import { getUserAndSessionId } from "./src/lib/auth/session";
 import { getSessionTokenFromRequest } from "./src/lib/realtime/utils";
 import { processAgentDraftJob } from "./src/lib/agent/jobs/utils";
+import { hitQueueOps, hitRequest, hitSend, freeTierRetryDelaySeconds, secondsUntilUtcMidnight } from "./src/lib/free-tier-guard";
 import { handleDavRequest, isDavPath } from "./src/lib/dav/handler";
 import { guardMtaStsHost, isMtaStsHost } from "./src/lib/deliverability/mta-sts";
 export { RealtimeHub } from "./src/lib/realtime/hub";
 
 export default {
 	async fetch(request: Request, rawEnv: CloudflareEnv, ctx: ExecutionContext) {
+		// SoftART Email fork: stop gracefully before the Cloudflare Free plan request cap (100k/day).
+		if (hitRequest(rawEnv)) {
+			return new Response("SoftART Email daily free-tier limit reached. It resets at 00:00 UTC.", { status: 503, headers: { "Retry-After": String(secondsUntilUtcMidnight()) } });
+		}
 		// An mta-sts.<domain> host serves the policy file and nothing else of the app.
 		const requestUrl = new URL(request.url);
 		const blocked = guardMtaStsHost({ hostname: requestUrl.hostname, pathname: requestUrl.pathname, method: request.method });
@@ -88,6 +93,16 @@ export default {
 		// One budget per batch, so the reverse lookups of every DMARC report in it stay within the invocation's subrequests.
 		const reportBudget = createBatchBudget();
 		for (const msg of batch.messages) {
+			// SoftART Email fork: hold mail (instead of burning the Free Queues cap) until the daily counters reset.
+			const outboundSend = typeof msg.body === "object" && msg.body !== null && (msg.body as { kind?: unknown }).kind === "email.scheduled";
+			if (outboundSend && hitSend(rawEnv)) {
+				msg.retry({ delaySeconds: freeTierRetryDelaySeconds() });
+				continue;
+			}
+			if (hitQueueOps(rawEnv)) {
+				msg.retry({ delaySeconds: freeTierRetryDelaySeconds() });
+				continue;
+			}
 			try {
 				if (isInboundQueueMessage(msg.body)) {
 					await processInboundMessage(env, msg.body, { reportBudget });

@@ -32,22 +32,24 @@ export function AuthShell({
           <div className="flex items-center gap-2">
             <span className="flex items-center justify-center overflow-hidden">
               {iconFailed ? (
-                <Icon className="h-8 w-8 text-blue-600" />
+                <Icon className="h-8 w-8 text-violet-700" />
               ) : (
                 <img
                   src={iconUrl}
                   onError={() => {
-                    if (iconUrl !== "/icon-96.png") setIconUrl("/icon-96.png");
+                    if (iconUrl !== "/brand/softart-logo.svg") setIconUrl("/brand/softart-logo.svg");
                     else setIconFailed(true);
                   }}
                   alt=""
-                  className="h-8 w-8 object-contain"
+                  className={branding.hasCustomIcon ? "h-8 w-8 object-contain" : "h-8 w-auto object-contain"}
                 />
               )}
             </span>
-            <span className="truncate text-md font-semibold text-neutral-800">
-              {branding.appName}
-            </span>
+            {branding.hasCustomIcon && (
+              <span className="truncate text-md font-semibold text-neutral-800">
+                {branding.appName}
+              </span>
+            )}
           </div>
 
           <div className="mt-10 sm:mt-6 lg:mt-8">
@@ -73,7 +75,7 @@ export function AuthShell({
                 <span key={step.label} className="flex items-center gap-2">
                   <span
                     className={
-                      step.active ? "text-blue-700" : "text-neutral-500"
+                      step.active ? "text-indigo-700" : "text-neutral-500"
                     }
                   >
                     {index + 1} {step.label}
@@ -87,7 +89,7 @@ export function AuthShell({
           )}
           <div className="w-full">{children}</div>
           {footer && (
-            <div className="mt-8 text-sm font-medium text-blue-700">
+            <div className="mt-8 text-sm font-medium text-indigo-700">
               {footer}
             </div>
           )}

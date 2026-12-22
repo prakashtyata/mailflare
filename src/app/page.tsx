@@ -19,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const branding = await getHomeBranding();
   return {
     title: branding.appName,
-    icons: { icon: branding.hasCustomIcon ? "/api/branding/icon" : "/icon-96.png" },
+    icons: { icon: branding.hasCustomIcon ? "/api/branding/icon" : "/brand/softart-logo.svg" },
   };
 }
 
@@ -49,17 +49,19 @@ export default async function HomePage() {
 
   return (
     <HomeAuthProvider initialUser={initialUser}>
-    <div className="safe-area min-h-dvh bg-[#f6f8fc] text-neutral-900">
+    <div className="safe-area min-h-dvh bg-[#fafafa] text-neutral-900">
       <header className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
           className="flex items-center gap-3"
           aria-label={t("home.homeLabel", { app: branding.appName })}
         >
-          <img src={branding.hasCustomIcon ? "/api/branding/icon" : "/icon-96.png"} height={32} width={32} alt="" />
-          <span className="hidden text-base font-semibold tracking-tight sm:inline">
-            {branding.appName}
-          </span>
+          <img src={branding.hasCustomIcon ? "/api/branding/icon" : "/brand/softart-logo.svg"} alt="" className={branding.hasCustomIcon ? "h-8 w-8 object-contain" : "h-8 w-auto object-contain"} />
+          {branding.hasCustomIcon && (
+            <span className="hidden text-base font-semibold tracking-tight sm:inline">
+              {branding.appName}
+            </span>
+          )}
         </Link>
 
         {/* <nav className="hidden items-center gap-6 text-sm font-medium text-neutral-600 md:flex">

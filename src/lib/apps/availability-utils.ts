@@ -26,6 +26,6 @@ export type MenuApp = { id: string; href: string; labelKey: string; icon: string
 /** The apps this account sees: available ones its account switches allow, in menu order. */
 export function visibleApps(catalog: Catalog, built: ReadonlySet<string>, states: ReadonlyMap<string, Pick<PluginState, "enabled">>, account: Partial<Record<"calendarEnabled" | "driveEnabled", boolean | null | undefined>>): MenuApp[] {
 	return catalog
-		.flatMap((entry) => (entry.app && isAppOn(catalog, built, states, entry.id) && (!entry.app.account || account[entry.app.account] !== false) ? [{ id: entry.id, href: entry.app.href, labelKey: appLabelKey(entry), icon: entry.app.icon ?? "/icon-96.png", menu: !!entry.app.menu, order: entry.app.order ?? 100 }] : []))
+		.flatMap((entry) => (entry.app && isAppOn(catalog, built, states, entry.id) && (!entry.app.account || account[entry.app.account] !== false) ? [{ id: entry.id, href: entry.app.href, labelKey: appLabelKey(entry), icon: entry.app.icon ?? "/brand/softart-logo.svg", menu: !!entry.app.menu, order: entry.app.order ?? 100 }] : []))
 		.sort((a, b) => a.order - b.order);
 }

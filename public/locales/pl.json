@@ -374,7 +374,7 @@
 	"attachment.saveToDrive": "Zapisz na Drive",
 	"attachment.savedToDrive": "Zapisano na Drive",
 	"attachment.saveToDriveFailed": "Nie można zapisać na Drive",
-	"attachment.sharedIntro": "Pliki udostępnione przez Mailflare (linki do pobrania wygasają po {days} dniach):",
+	"attachment.sharedIntro": "Pliki udostępnione przez SoftART Email (linki do pobrania wygasają po {days} dniach):",
 	"attachment.sharedDownload": "Pobierz plik",
 	"auth.logout": "Wyloguj się",
 	"license.upgrade": "Ulepsz",
